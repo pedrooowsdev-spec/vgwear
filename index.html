@@ -292,6 +292,8 @@ dialog.drawer[open]{display:flex;flex-direction:column}
   <form id="loginForm">
     <label>Usuário<input class="field" name="user" required autocomplete="username" autocapitalize="characters" spellcheck="false"></label>
     <label>Senha<input class="field" name="pass" type="password" required autocomplete="current-password"></label>
+    <label class="check"><input type="checkbox" onchange="this.form.pass.type = this.checked ? 'text' : 'password'"> Mostrar senha</label>
+    <p class="muted small">Você continua conectado neste aparelho até tocar em "Sair".</p>
     <p class="error" id="loginError" role="alert"></p>
     <div class="form-actions"><button class="btn gold">Entrar</button></div>
   </form>
@@ -420,7 +422,7 @@ function readDraft(){
 }
 
 async function api(action, body, type){
-  const login = load(KEYS.admin, "sessionStorage") || {};
+  const login = load(KEYS.admin) || {};
   let r;
   try {
     r = await fetch(API + "?acao=" + action, {method:"POST", body,
@@ -579,7 +581,7 @@ function openCustomer(){
 }
 
 /* ---------- Vendedor ---------- */
-const isAdmin = () => !!load(KEYS.admin, "sessionStorage")?.pass;
+const isAdmin = () => !!load(KEYS.admin)?.pass;
 function showAdmin(on){
   $("#adminView").hidden = !on;
   $("#storeView").hidden = on;
@@ -688,7 +690,7 @@ const actions = {
   import: () => $("#importFile").click(),
   discard: () => { if (!confirm("Descartar o que está salvo só neste aparelho?")) return; drop(KEYS.draft); readDraft(); syncCart(); renderAll(); },
   exit: () => showAdmin(false),
-  logout: () => { drop(KEYS.admin, "sessionStorage"); readDraft(); syncCart(); renderAll(); showAdmin(false); }
+  logout: () => { drop(KEYS.admin); readDraft(); syncCart(); renderAll(); showAdmin(false); }
 };
 document.addEventListener("click", e => {
   const t = e.target.closest("button,a");
@@ -739,13 +741,13 @@ $("#loginForm").addEventListener("submit", async e => {
   const f = e.target, button = f.querySelector(".gold");
   $("#loginError").textContent = "";
   button.disabled = true;
-  save(KEYS.admin, {user:f.user.value.trim(), pass:f.pass.value}, "sessionStorage");
+  save(KEYS.admin, {user:f.user.value.trim().toUpperCase(), pass:f.pass.value.trim()});
   try {
     await api("entrar");
     $("#loginDlg").close();
     await enterAdmin();
   } catch (error) {
-    drop(KEYS.admin, "sessionStorage");
+    drop(KEYS.admin);
     $("#loginError").textContent = error.message;
   } finally { button.disabled = false; }
 });
