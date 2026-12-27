@@ -1,0 +1,6 @@
+[
+  {"id":"polo-classic","name":"Polo Classic","category":"Polos","description":"Polo versátil para elevar o visual do dia a dia.","price":129.9,"compareAt":149.9,"sizes":["M","G","GG"],"colors":["Preto","Branco"],"stock":8,"image":"","active":true,"featured":true},
+  {"id":"peruana-premium","name":"Peruana Premium","category":"Peruanas","description":"Textura marcante e caimento confortável.","price":129.9,"compareAt":0,"sizes":["M","G","GG"],"colors":["Preto","Areia"],"stock":10,"image":"","active":true,"featured":true},
+  {"id":"conjunto-urban","name":"Conjunto Urban","category":"Conjuntos","description":"Conjunto moderno para um look completo.","price":149.9,"compareAt":169.9,"sizes":["M","G","GG"],"colors":["Preto","Cinza"],"stock":5,"image":"","active":true,"featured":true},
+  {"id":"camiseta-essential","name":"Camiseta Essential","category":"Camisetas","description":"Básica, confortável e fácil de combinar.","price":79.9,"compareAt":0,"sizes":["M","G","GG"],"colors":["Branco","Preto"],"stock":12,"image":"","active":true,"featured":false}
+]

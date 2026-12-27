@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0b0b">
+<meta name="description" content="VG WEAR — moda masculina com presença e estilo. Monte sua sacola e finalize pelo WhatsApp.">
+<title>VG WEAR | Moda Masculina</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230b0b0b'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia' font-style='italic' font-size='30' fill='%23d8b56d'%3EVG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,500;1,500&display=swap">
+<style>
+:root{--bg:#0b0b0b;--panel:#141414;--panel2:#1c1c1b;--text:#f6f3ed;--muted:#aaa69d;--gold:#d8b56d;--gold2:#f0d9a0;--line:#2e2e2b;--wa:#25d366;--red:#ff8d7e;--serif:'Playfair Display',Georgia,serif;--sans:'DM Sans',system-ui,Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+svg{display:block;flex:none}
+h1,h2,h3{margin:0;font-weight:500;line-height:1.12}
+h2{font-size:clamp(28px,4vw,40px);letter-spacing:-1px}
+em{font-family:var(--serif);color:var(--gold);font-style:italic}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.eyebrow{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);font-weight:700;margin:0 0 12px}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:10px 22px;border:1px solid #4a4a45;background:transparent;border-radius:4px;font-size:13px;font-weight:700;letter-spacing:.6px;transition:.2s}
+.btn:hover{border-color:var(--gold)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#17130c}
+.btn.gold:hover{background:var(--gold2)}
+.btn.wa{background:var(--wa);border-color:var(--wa);color:#062b14}
+.btn.full{width:100%}
+.btn.sm{min-height:36px;padding:6px 13px;font-size:12px}
+.btn.danger{color:var(--red)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.link{background:none;border:0;padding:4px 0;color:var(--gold);text-decoration:underline;text-underline-offset:3px;font-size:13px}
+
+.announce{background:var(--gold);color:#16120a;text-align:center;padding:7px 12px;font-size:11px;letter-spacing:2px;font-weight:700}
+header{position:sticky;top:0;z-index:20;background:#0b0b0bf2;border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
+.bar{height:76px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;font-size:17px;letter-spacing:2px;line-height:1.1;white-space:nowrap}
+.brand b{color:var(--gold);font-weight:500}
+.brand small{display:block;font-size:8px;letter-spacing:3px;color:var(--muted);margin-top:4px}
+.mark{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--gold);color:var(--gold);font:italic 19px var(--serif);letter-spacing:-1px}
+nav{display:flex;gap:28px;font-size:14px;color:#d5d2cc}
+nav a:hover{color:var(--gold)}
+.actions{display:flex;gap:8px}
+.icon-btn{position:relative;display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:transparent}
+.icon-btn:hover{border-color:var(--gold)}
+.count{position:absolute;top:-3px;right:-3px;min-width:19px;height:19px;border-radius:10px;background:var(--gold);color:#111;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 5px}
+.hello{border-bottom:1px solid var(--line);background:var(--panel);font-size:13px}
+.hello .wrap{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding-block:7px}
+.hello span{margin-right:auto;overflow-wrap:anywhere}
+
+.hero{background:radial-gradient(ellipse at 80% 40%,#322b1d,#14130f 35%,var(--bg) 70%);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:30px;padding-block:72px}
+.hero h1{font-size:clamp(42px,7vw,78px);letter-spacing:-2.5px;margin-bottom:18px}
+.hero p.sub{color:var(--muted);max-width:420px;margin:0 0 28px}
+.hero-btns{display:flex;flex-wrap:wrap;gap:12px}
+.ring{justify-self:center;width:min(340px,100%);aspect-ratio:1;border-radius:50%;border:1px solid #d8b56d66;display:grid;place-items:center;font:italic 110px var(--serif);color:var(--gold);box-shadow:inset 0 0 0 14px var(--bg),inset 0 0 0 15px #d8b56d33;background:radial-gradient(circle,#3a3124,#15130f 70%)}
+.strip{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 56px;padding:16px 20px;border-block:1px solid var(--line);font-size:11px;letter-spacing:2px;color:var(--muted)}
+
+section.block{padding-block:72px}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px;margin-bottom:28px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;flex:0 1 440px}
+.field{width:100%;min-height:44px;background:var(--panel2);border:1px solid #3b3b37;border-radius:4px;padding:9px 12px;font-size:16px}
+.tools .field{width:auto;flex:1 1 180px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;margin-bottom:22px}
+.chip{flex:none;min-height:38px;padding:6px 18px;border-radius:30px;border:1px solid var(--line);background:transparent;font-size:13px}
+.chip[aria-pressed=true]{background:var(--text);color:#111;border-color:var(--text)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:22px}
+.card{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden;transition:.25s}
+.card:hover{border-color:#6c5b38;transform:translateY(-3px)}
+.photo{position:relative;aspect-ratio:4/5;background:radial-gradient(circle at 50% 40%,#34312a,#1a1916 75%);border:0;padding:0;width:100%;overflow:hidden}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo svg{position:absolute;inset:14% 14%;width:72%;height:72%}
+.tag{position:absolute;z-index:1;top:10px;left:10px;background:var(--gold);color:#111;font-size:10px;font-weight:700;letter-spacing:1.2px;padding:4px 8px;border-radius:2px}
+.tag.out{background:#ddd}
+.info{display:flex;flex-direction:column;flex:1;padding:16px;gap:6px}
+.cat{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.info h3{font-size:17px;overflow-wrap:anywhere}
+.price{font-weight:700;font-size:18px;color:var(--gold2)}
+.old{margin-left:8px;font-size:13px;color:var(--muted);text-decoration:line-through;font-weight:400}
+.info .btn{margin-top:auto}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:50px 10px}
+
+.about{background:var(--panel);border-block:1px solid var(--line)}
+.about .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.about h3{font-size:18px;margin-bottom:8px}
+.cta{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+footer{border-top:1px solid var(--line);padding-block:32px 100px;font-size:13px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+.float{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:15;width:58px;height:58px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 8px 24px #0009}
+
+dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:26px;width:min(460px,100% - 24px);max-height:92dvh;overflow:auto}
+dialog::backdrop{background:#000b}
+dialog h2{font-size:28px;margin-bottom:8px}
+dialog .close{float:right;width:38px;height:38px;border:0;background:var(--panel2);border-radius:50%;font-size:22px;line-height:1;margin-left:10px}
+form label,.label{display:block;font-size:13px;color:#d7d4cc;margin-top:14px}
+form label .field{margin-top:5px}
+textarea.field{resize:vertical;min-height:80px}
+.form-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.form-actions .btn{flex:1 1 140px}
+.error{color:var(--red);font-size:13px;margin:10px 0 0}
+dialog.drawer{margin:0 0 0 auto;height:100dvh;max-height:100dvh;width:min(430px,100%);max-width:100%;border-radius:0;border-width:0 0 0 1px;padding:0}
+dialog.drawer[open]{display:flex;flex-direction:column}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
+.drawer-head h2{margin:0;font-size:24px}
+.items{flex:1;overflow:auto;padding:0 20px;min-height:120px}
+.row{display:grid;grid-template-columns:64px 1fr;gap:12px;padding-block:16px;border-bottom:1px solid var(--line)}
+.row .photo{aspect-ratio:4/5;border-radius:4px}
+.row h3{font-size:15px}
+.row-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;flex-wrap:wrap}
+.qty{display:flex;align-items:center;border:1px solid #444;border-radius:4px}
+.qty button{width:36px;height:34px;background:none;border:0;font-size:18px}
+.qty button:disabled{opacity:.3}
+.qty span{min-width:28px;text-align:center;font-size:14px}
+.drawer-foot{padding:16px 20px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--panel)}
+.total{display:flex;justify-content:space-between;font-size:18px;margin-bottom:6px}
+.detail-photo{aspect-ratio:1;border-radius:6px;margin-bottom:16px;clear:both}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.opts input{position:absolute;opacity:0;width:1px}
+.opts label{margin:0;cursor:pointer}
+.opts span{display:block;min-width:46px;text-align:center;padding:8px 14px;border:1px solid #444;border-radius:4px;font-size:14px}
+.opts input:checked+span{background:var(--gold);color:#111;border-color:var(--gold);font-weight:700}
+.opts input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+
+#toast{position:fixed;inset:auto auto 90px 50%;transform:translateX(-50%);margin:0;background:var(--text);color:#111;border:0;border-radius:30px;padding:11px 20px;font-size:14px;font-weight:500;max-width:calc(100% - 30px);width:max-content;z-index:50}
+
+#adminView{padding-block:40px 90px;min-height:70vh}
+.notice{border:1px solid #7a6535;background:#2a2314;border-radius:6px;padding:14px 16px;margin:18px 0;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-block:20px}
+.stats div{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px;font-size:12px;color:var(--muted)}
+.stats strong{display:block;font-size:26px;color:var(--text)}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-block:18px}
+.arow{display:grid;grid-template-columns:56px 1fr auto;gap:14px;align-items:center;padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:6px;margin-bottom:8px}
+.arow .photo{aspect-ratio:1;border-radius:4px}
+.arow h3{font-size:15px;overflow-wrap:anywhere}
+.arow .btns{display:flex;gap:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.check{display:flex!important;gap:8px;align-items:center}
+.check input{width:18px;height:18px;accent-color:var(--gold)}
+#preview{width:90px;height:110px;object-fit:cover;border-radius:4px;margin-top:10px;display:block}
+
+@media(max-width:760px){
+  nav{display:none}
+  .hero .wrap{grid-template-columns:1fr;padding-block:48px}
+  .ring{display:none}
+  .about .wrap{grid-template-columns:1fr}
+  section.block{padding-block:48px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .info{padding:11px}
+  .info h3{font-size:14px}
+  .price{font-size:15px}
+  .old{display:block;margin:0;font-size:12px}
+  .info .btn{min-height:40px;padding-inline:8px;font-size:12px}
+  .brand small{display:none}
+  .arow{grid-template-columns:48px 1fr}
+  .arow .btns{grid-column:1/-1}
+}
+@media(max-width:380px){.brand span:not(.mark){font-size:14px}.mark{display:none}.two{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="announce">MODA MASCULINA • ESTILO EM CADA DETALHE</div>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#topo"><span class="mark">VG</span><span>VG <b>WEAR</b><small>MODA MASCULINA</small></span></a>
+    <nav><a href="#produtos">Produtos</a><a href="#sobre">Como comprar</a><a href="#contato">Contato</a></nav>
+    <div class="actions">
+      <button class="icon-btn" data-action="customer" aria-label="Meu cadastro" title="Meu cadastro"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4-6.5 8-6.5s7 2 8 6.5"/></svg></button>
+      <a class="icon-btn" data-wa href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp" title="Falar no WhatsApp" style="color:var(--wa)"></a>
+      <button class="icon-btn" data-action="cart" aria-label="Abrir sacola" title="Sacola"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg><span class="count" id="count">0</span></button>
+    </div>
+  </div>
+</header>
+<div class="hello"><div class="wrap"><span id="greeting"></span><button class="link" data-action="name" id="nameBtn">Informar meu nome</button><button class="link" data-action="customer" id="customerBtn">Fazer cadastro</button></div></div>
+
+<main id="storeView">
+  <div class="hero" id="topo"><div class="wrap">
+    <div>
+      <p class="eyebrow">Nova coleção • VG WEAR</p>
+      <h1>Seu estilo.<br><em>Suas regras.</em></h1>
+      <p class="sub">Peças selecionadas para quem não abre mão de presença. Monte sua sacola e finalize direto no WhatsApp.</p>
+      <div class="hero-btns"><a class="btn gold" href="#produtos">Ver coleção</a><a class="btn" data-wa href="#" target="_blank" rel="noopener">Falar com a loja</a></div>
+    </div>
+    <div class="ring" aria-hidden="true">VG</div>
+  </div></div>
+  <div class="strip"><span>✦ QUALIDADE SELECIONADA</span><span>✦ ATENDIMENTO DIRETO</span><span>✦ FRETE A COMBINAR</span></div>
+
+  <section class="block wrap" id="produtos">
+    <div class="head">
+      <div><p class="eyebrow">Escolha seu próximo look</p><h2>Nossas <em>peças</em></h2></div>
+      <div class="tools">
+        <input class="field" id="search" type="search" placeholder="Buscar peça" aria-label="Buscar peça">
+        <select class="field" id="sort" aria-label="Ordenar"><option value="">Destaques</option><option value="asc">Menor preço</option><option value="desc">Maior preço</option></select>
+      </div>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Categorias"></div>
+    <div class="grid" id="grid"><p class="empty">Carregando coleção…</p></div>
+    <noscript><p class="empty">Ative o JavaScript para ver os produtos.</p></noscript>
+  </section>
+
+  <section class="about block" id="sobre"><div class="wrap">
+    <div><p class="eyebrow">1</p><h3>Escolha as peças</h3><p class="muted small">Selecione tamanho e cor e adicione à sacola.</p></div>
+    <div><p class="eyebrow">2</p><h3>Envie pelo WhatsApp</h3><p class="muted small">Seu pedido chega pronto para a loja, com itens e valores. Nada é cobrado pelo site.</p></div>
+    <div><p class="eyebrow">3</p><h3>Combine a entrega</h3><p class="muted small">Disponibilidade, frete e pagamento são confirmados na conversa.</p></div>
+  </div></section>
+
+  <section class="block wrap cta" id="contato">
+    <div><p class="eyebrow">Ficou com dúvida?</p><h2>Vamos encontrar seu <em>look.</em></h2><p class="muted">Tire dúvidas sobre tamanhos, disponibilidade e entrega.</p></div>
+    <a class="btn wa" data-wa href="#" target="_blank" rel="noopener">Falar no WhatsApp</a>
+  </section>
+</main>
+
+<main id="adminView" class="wrap" hidden>
+  <p class="eyebrow">Área do vendedor</p>
+  <h2>Seus <em>produtos</em></h2>
+  <div class="notice" id="draftNotice"></div>
+  <div class="stats"><div>Produtos visíveis<strong id="stActive">0</strong></div><div>Estoque baixo (até 3)<strong id="stLow">0</strong></div><div>Esgotados<strong id="stOut">0</strong></div></div>
+  <div class="toolbar">
+    <button class="btn gold" data-action="new">+ Novo produto</button>
+    <button class="btn" data-action="export">Exportar produtos.json</button>
+    <button class="btn" data-action="import">Importar JSON</button>
+    <button class="btn danger" data-action="discard" id="discardBtn">Descartar alterações</button>
+    <button class="btn" data-action="exit">Ver loja</button>
+    <button class="btn" data-action="logout">Sair</button>
+    <input type="file" id="importFile" accept=".json,application/json" hidden>
+  </div>
+  <div id="adminList"></div>
+</main>
+
+<footer><div class="wrap">
+  <span>© <span id="year"></span> VG WEAR. Todos os direitos reservados.</span>
+  <a data-wa href="#" target="_blank" rel="noopener">WhatsApp (11) 92636-5023</a>
+  <button class="link" data-action="admin">Área do vendedor</button>
+</div></footer>
+
+<a class="float" data-wa href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"></a>
+
+<dialog class="drawer" id="cartDlg" aria-label="Sacola de compras">
+  <div class="drawer-head"><h2>Sua <em>sacola</em></h2><button class="close" data-close aria-label="Fechar">×</button></div>
+  <div class="items" id="items"></div>
+  <div class="drawer-foot">
+    <div class="total"><span>Total estimado</span><strong id="total">R$ 0,00</strong></div>
+    <p class="muted small" style="margin:0 0 12px">Sem pagamento no site. Frete e disponibilidade são confirmados pelo WhatsApp.</p>
+    <a class="btn wa full" id="checkout" href="#" target="_blank" rel="noopener">Finalizar pelo WhatsApp</a>
+  </div>
+</dialog>
+
+<dialog id="productDlg" aria-label="Detalhes do produto"></dialog>
+
+<dialog id="nameDlg">
+  <button class="close" data-close aria-label="Fechar">×</button>
+  <p class="eyebrow">Bem-vindo à VG WEAR</p>
+  <h2>Como você quer ser <em>chamado?</em></h2>
+  <p class="muted small">Pode ser nome ou apelido. Fica salvo só neste aparelho.</p>
+  <form id="nameForm">
+    <label>Nome ou apelido<input class="field" name="nome" required maxlength="40" autocomplete="nickname" autofocus></label>
+    <div class="form-actions"><button class="btn gold">Entrar na loja</button><button type="button" class="btn" data-close>Agora não</button></div>
+  </form>
+</dialog>
+
+<dialog id="customerDlg">
+  <button class="close" data-close aria-label="Fechar">×</button>
+  <h2>Meu <em>cadastro</em></h2>
+  <p class="muted small">Os dados ficam salvos neste aparelho e só vão para a loja na mensagem que você enviar.</p>
+  <form id="customerForm">
+    <label>Como quer ser chamado *<input class="field" name="nome" required maxlength="40" autocomplete="nickname"></label>
+    <label>Telefone / WhatsApp<input class="field" name="telefone" type="tel" maxlength="25" autocomplete="tel" placeholder="(11) 99999-9999"></label>
+    <label>E-mail (opcional)<input class="field" name="email" type="email" maxlength="120" autocomplete="email"></label>
+    <label>Endereço (opcional)<input class="field" name="endereco" maxlength="200" autocomplete="street-address"></label>
+    <label>Observação (opcional)<textarea class="field" name="obs" maxlength="300"></textarea></label>
+    <div class="form-actions"><button class="btn gold">Salvar</button><button type="button" class="btn danger" data-action="forget">Apagar meus dados</button></div>
+  </form>
+</dialog>
+
+<dialog id="loginDlg">
+  <button class="close" data-close aria-label="Fechar">×</button>
+  <p class="eyebrow">Acesso restrito</p>
+  <h2>Área do <em>vendedor</em></h2>
+  <form id="loginForm">
+    <label>Usuário<input class="field" name="user" required autocomplete="username" autocapitalize="characters" spellcheck="false"></label>
+    <label>Senha<input class="field" name="pass" type="password" required autocomplete="current-password"></label>
+    <p class="error" id="loginError" role="alert"></p>
+    <div class="form-actions"><button class="btn gold">Entrar</button></div>
+  </form>
+</dialog>
+
+<dialog id="editDlg">
+  <button class="close" data-close aria-label="Fechar">×</button>
+  <h2 id="editTitle">Novo produto</h2>
+  <form id="editForm" novalidate>
+    <input type="hidden" name="id">
+    <label>Nome *<input class="field" name="name" maxlength="80"></label>
+    <div class="two">
+      <label>Preço (R$) *<input class="field" name="price" inputmode="decimal" placeholder="129,90"></label>
+      <label>Preço antigo (opcional)<input class="field" name="compareAt" inputmode="decimal"></label>
+      <label>Categoria *<input class="field" name="category" maxlength="30" list="cats"></label>
+      <label>Estoque (total de peças)<input class="field" name="stock" type="number" min="0" step="1" inputmode="numeric"></label>
+      <label>Tamanhos (vírgula)<input class="field" name="sizes" placeholder="M, G, GG"></label>
+      <label>Cores (vírgula)<input class="field" name="colors" placeholder="Preto, Branco"></label>
+    </div>
+    <datalist id="cats"></datalist>
+    <label>Descrição<textarea class="field" name="description" maxlength="500"></textarea></label>
+    <label>Foto: enviar do aparelho<input class="field" type="file" id="photoFile" accept="image/*"></label>
+    <label>ou colar o endereço (URL) da imagem<input class="field" name="image" placeholder="https://..."></label>
+    <img id="preview" alt="Prévia da foto" hidden>
+    <label class="check"><input type="checkbox" name="active"> Mostrar na loja</label>
+    <label class="check"><input type="checkbox" name="featured"> Destaque</label>
+    <p class="error" id="editError" role="alert"></p>
+    <div class="form-actions"><button class="btn gold">Salvar produto</button><button type="button" class="btn" data-close>Cancelar</button></div>
+  </form>
+</dialog>
+
+<div id="toast" role="status" popover="manual"></div>
+
+<script>
+"use strict";
+const WHATSAPP = "5511926365023";
+const ADMIN_USER = "VGWEARADM";
+const ADMIN_PASS = "12345678";
+/* Usados apenas se o produtos.json não existir, estiver vazio ou com erro */
+const EXAMPLES = [{"id":"polo-classic","name":"Polo Classic","category":"Polos","description":"Polo versátil para elevar o visual do dia a dia.","price":129.9,"compareAt":149.9,"sizes":["M","G","GG"],"colors":["Preto","Branco"],"stock":8,"image":"","active":true,"featured":true},{"id":"peruana-premium","name":"Peruana Premium","category":"Peruanas","description":"Textura marcante e caimento confortável.","price":129.9,"compareAt":0,"sizes":["M","G","GG"],"colors":["Preto","Areia"],"stock":10,"image":"","active":true,"featured":true},{"id":"conjunto-urban","name":"Conjunto Urban","category":"Conjuntos","description":"Conjunto moderno para um look completo.","price":149.9,"compareAt":169.9,"sizes":["M","G","GG"],"colors":["Preto","Cinza"],"stock":5,"image":"","active":true,"featured":true},{"id":"camiseta-essential","name":"Camiseta Essential","category":"Camisetas","description":"Básica, confortável e fácil de combinar.","price":79.9,"compareAt":0,"sizes":["M","G","GG"],"colors":["Branco","Preto"],"stock":12,"image":"","active":true,"featured":false}];
+const KEYS = {customer:"vg_cliente", cart:"vg_sacola", draft:"vg_produtos", admin:"vg_admin"};
+
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money = n => Number(n).toLocaleString("pt-BR", {style:"currency", currency:"BRL"});
+
+/* localStorage pode falhar (modo restrito ou cheio): nunca deixa a loja quebrar */
+const load = (k, store = "localStorage") => { try { return JSON.parse(window[store].getItem(k)); } catch { return null; } };
+const save = (k, v, store = "localStorage") => { try { window[store].setItem(k, JSON.stringify(v)); return true; } catch { return false; } };
+const drop = (k, store = "localStorage") => { try { window[store].removeItem(k); } catch {} };
+
+const WA_ICON = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-5A9 9 0 1 1 8 19.300L3 21Z"/><path d="M8.800 8.500c0 3.500 3.200 6.700 6.700 6.700l1-1.700-2.400-1.100-.9 1a6 6 0 0 1-2.600-2.600l1-.9L10.500 7.500l-1.7 1Z"/></svg>';
+
+const SHAPES = {
+  camiseta:'<path d="M35 14 14 25l8 19 9-4v46h38V40l9 4 8-19-21-11c-4 11-26 11-30 0Z"/>',
+  polo:'<path d="M37 13 14 25l8 19 9-4v46h38V40l9 4 8-19-23-12-13 11Z"/><path d="M37 13l13 11 13-11M50 24v22"/>',
+  conjunto:'<path d="M34 8 16 17l6 15 8-3v24h40V29l8 3 6-15-18-9c-4 9-28 9-32 0ZM31 58h38l5 36H56l-6-23-6 23H26Z"/>'
+};
+function art(p){
+  if (p.image) return `<img loading="lazy" src="${esc(p.image)}" alt="${esc(p.name)}" data-fallback>`;
+  return placeholder(p.category);
+}
+function placeholder(category){
+  const c = String(category).toLowerCase();
+  const shape = c.includes("conjunto") ? SHAPES.conjunto : /polo|peruana/.test(c) ? SHAPES.polo : SHAPES.camiseta;
+  return `<svg viewBox="0 0 100 100" fill="#d8b56d14" stroke="#d8b56d" stroke-width="1" stroke-linejoin="round" aria-hidden="true">${shape}</svg>`;
+}
+/* Se a URL de uma foto quebrar, mostra o desenho no lugar */
+document.addEventListener("error", e => {
+  const img = e.target;
+  if (img.matches?.("img[data-fallback]")) img.outerHTML = placeholder("");
+}, true);
+
+/* ---------- Produtos ---------- */
+let published = [], products = [], hasDraft = false;
+
+const safeImage = v => {
+  const s = String(v ?? "").trim();
+  return /^(https?:\/\/|data:image\/(png|jpe?g|webp|gif);base64,|\/|\.\/|[\w-]+[\w\/.-]*\.(png|jpe?g|webp|gif)$)/i.test(s) ? s : "";
+};
+const toList = v => (Array.isArray(v) ? v : String(v ?? "").split(",")).map(x => String(x).trim()).filter(Boolean).slice(0, 15);
+function normalize(list){
+  const seen = new Set();
+  return (Array.isArray(list) ? list : []).filter(p => p && String(p.name ?? "").trim() && Number(p.price) >= 0).map(p => {
+    let id = String(p.id || newId());
+    while (seen.has(id)) id = newId();
+    seen.add(id);
+    return {id, name:String(p.name).trim(), category:String(p.category || "Outros").trim(), description:String(p.description || ""),
+      price:Number(p.price), compareAt:Number(p.compareAt) || 0, sizes:toList(p.sizes), colors:toList(p.colors),
+      stock:Math.max(0, Math.floor(Number(p.stock) || 0)), image:safeImage(p.image), active:p.active !== false, featured:!!p.featured};
+  });
+}
+function newId(){ return "p-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+
+async function loadProducts(){
+  let list = [];
+  if (location.protocol !== "file:") {
+    try {
+      const r = await fetch("produtos.json", {cache:"no-store"});
+      if (r.ok) list = normalize(await r.json());
+    } catch {}
+  }
+  published = list.length ? list : normalize(EXAMPLES);
+  readDraft();
+}
+function readDraft(){
+  const d = load(KEYS.draft);
+  hasDraft = Array.isArray(d) && JSON.stringify(normalize(d)) !== JSON.stringify(published);
+  if (!hasDraft) drop(KEYS.draft);
+  products = hasDraft ? normalize(d) : published.slice();
+}
+function commit(next){
+  const list = normalize(next);
+  if (!save(KEYS.draft, list)) { toast("Sem espaço no navegador. Use fotos menores ou URLs."); return false; }
+  readDraft(); syncCart(); renderAll();
+  return true;
+}
+
+/* ---------- Loja ---------- */
+let category = "Todos";
+const byId = id => products.find(p => p.id === id && p.active);
+
+function renderStore(){
+  const visible = products.filter(p => p.active);
+  const cats = ["Todos", ...new Set(visible.map(p => p.category))];
+  if (!cats.includes(category)) category = "Todos";
+  $("#chips").innerHTML = cats.map(c => `<button class="chip" data-cat="${esc(c)}" aria-pressed="${c === category}">${esc(c)}</button>`).join("");
+  const plain = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const q = plain($("#search").value.trim()), sort = $("#sort").value;
+  const list = visible.filter(p => (category === "Todos" || p.category === category) && plain(p.name + " " + p.category + " " + p.description).includes(q))
+    .sort((a, b) => sort === "asc" ? a.price - b.price : sort === "desc" ? b.price - a.price : b.featured - a.featured);
+  $("#grid").innerHTML = list.length ? list.map(p => `
+    <article class="card">
+      <button class="photo" data-open="${esc(p.id)}" aria-label="Ver ${esc(p.name)}">${art(p)}${p.stock < 1 ? '<span class="tag out">ESGOTADO</span>' : p.featured ? '<span class="tag">DESTAQUE</span>' : ""}</button>
+      <div class="info">
+        <span class="cat">${esc(p.category)}</span>
+        <h3>${esc(p.name)}</h3>
+        <div><span class="price">${money(p.price)}</span>${p.compareAt > p.price ? `<span class="old">${money(p.compareAt)}</span>` : ""}</div>
+        <span class="muted small">${p.sizes.length ? "Tam. " + esc(p.sizes.join(" · ")) : "Tamanho único"}</span>
+        <button class="btn ${p.stock < 1 ? "" : "gold"}" data-open="${esc(p.id)}" ${p.stock < 1 ? "disabled" : ""}>${p.stock < 1 ? "Indisponível" : "Adicionar"}</button>
+      </div>
+    </article>`).join("") : '<p class="empty">Nenhuma peça encontrada.</p>';
+}
+
+function openProduct(id){
+  const p = byId(id); if (!p) return;
+  const options = (name, label, list) => list.length ? `<div class="label">${label}</div><div class="opts">${list.map((v, i) => `<label><input type="radio" name="${name}" value="${esc(v)}" ${i ? "" : "checked"}><span>${esc(v)}</span></label>`).join("")}</div>` : "";
+  const dlg = $("#productDlg");
+  dlg.innerHTML = `<button class="close" data-close aria-label="Fechar">×</button>
+    <div class="photo detail-photo">${art(p)}</div>
+    <p class="eyebrow">${esc(p.category)}</p><h2>${esc(p.name)}</h2>
+    <p><span class="price">${money(p.price)}</span>${p.compareAt > p.price ? `<span class="old">${money(p.compareAt)}</span>` : ""}</p>
+    <p class="muted small">${esc(p.description)}</p>
+    <form data-add="${esc(p.id)}">${options("size", "Tamanho", p.sizes)}${options("color", "Cor", p.colors)}
+      <p class="muted small">${p.stock > 0 ? p.stock + " em estoque" : "Esgotado"}</p>
+      <button class="btn gold full" ${p.stock < 1 ? "disabled" : ""}>Adicionar à sacola</button></form>`;
+  dlg.showModal();
+}
+
+/* ---------- Sacola ---------- */
+let cart = [];
+const inCart = id => cart.filter(i => i.id === id).reduce((s, i) => s + i.qty, 0);
+
+/* Remove itens que sumiram ou esgotaram e respeita o estoque */
+function syncCart(){
+  const used = {};
+  cart = (Array.isArray(cart) ? cart : []).filter(i => {
+    const p = i && byId(i.id); if (!p) return false;
+    if ((i.size && !p.sizes.includes(i.size)) || (i.color && !p.colors.includes(i.color))) return false;
+    i.qty = Math.min(Math.floor(i.qty) || 0, p.stock - (used[p.id] || 0));
+    used[p.id] = (used[p.id] || 0) + Math.max(i.qty, 0);
+    return i.qty > 0;
+  });
+  save(KEYS.cart, cart);
+}
+function addToCart(id, size, color){
+  const p = byId(id); if (!p) return;
+  if (inCart(id) >= p.stock) return toast("Você já atingiu o estoque disponível.");
+  const item = cart.find(i => i.id === id && i.size === size && i.color === color);
+  if (item) item.qty++; else cart.push({id, size, color, qty:1});
+  save(KEYS.cart, cart); renderCart();
+  toast("Adicionado à sacola ✓");
+}
+const cartTotal = () => cart.reduce((s, i) => s + Math.round(byId(i.id).price * 100) * i.qty, 0) / 100;
+
+function orderMessage(){
+  const c = customer();
+  const lines = ["Olá, VG WEAR! Quero fazer um pedido.", "", `*Me chame de:* ${c.nome || "(não informado)"}`];
+  [["telefone","Telefone"],["email","E-mail"],["endereco","Endereço"],["obs","Observação"]].forEach(([k, label]) => { if (c[k]) lines.push(`*${label}:* ${c[k]}`); });
+  lines.push("", "*Itens:*");
+  cart.forEach(i => {
+    const p = byId(i.id);
+    const variant = [i.size && "Tam. " + i.size, i.color].filter(Boolean).join(", ");
+    lines.push(`• ${i.qty}x ${p.name}${variant ? " (" + variant + ")" : ""}`, `   ${money(p.price)} cada = ${money(Math.round(p.price * 100) * i.qty / 100)}`);
+  });
+  lines.push("", `*Total estimado:* ${money(cartTotal())}`, "Aguardo a confirmação de disponibilidade e frete.");
+  return lines.join("\n");
+}
+function renderCart(){
+  $("#count").textContent = cart.reduce((s, i) => s + i.qty, 0);
+  $("#items").innerHTML = cart.length ? cart.map((i, n) => {
+    const p = byId(i.id), variant = [i.size && "Tam. " + i.size, i.color].filter(Boolean).join(" · ");
+    return `<div class="row"><div class="photo">${art(p)}</div><div>
+      <h3>${esc(p.name)}</h3><div class="muted small">${esc(variant)}</div><div class="small">${money(p.price)}</div>
+      <div class="row-foot">
+        <div class="qty"><button data-qty="${n}" data-d="-1" aria-label="Diminuir" ${i.qty < 2 ? "disabled" : ""}>−</button><span>${i.qty}</span><button data-qty="${n}" data-d="1" aria-label="Aumentar" ${inCart(i.id) >= p.stock ? "disabled" : ""}>+</button></div>
+        <strong class="small">${money(Math.round(p.price * 100) * i.qty / 100)}</strong>
+        <button class="link" data-remove="${n}">Remover</button>
+      </div></div></div>`;
+  }).join("") : '<p class="empty">Sua sacola está vazia.</p>';
+  $("#total").textContent = money(cart.length ? cartTotal() : 0);
+  const btn = $("#checkout");
+  btn.href = cart.length ? `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(orderMessage())}` : "#";
+  btn.style.opacity = cart.length ? 1 : .45;
+  btn.setAttribute("aria-disabled", !cart.length);
+}
+
+/* ---------- Cliente ---------- */
+let memoryCustomer = null;
+const customer = () => memoryCustomer || (memoryCustomer = load(KEYS.customer) || {});
+function setCustomer(data){ memoryCustomer = data; save(KEYS.customer, data); renderHello(); renderCart(); }
+function renderHello(){
+  const c = customer();
+  const registered = c.telefone || c.email || c.endereco || c.obs;
+  $("#greeting").innerHTML = c.nome
+    ? `Olá, <strong>${esc(c.nome)}</strong>! <span class="muted">${esc([c.telefone, c.email].filter(Boolean).join(" · "))}</span>`
+    : "Olá! Como podemos te chamar?";
+  $("#nameBtn").textContent = c.nome ? "Alterar nome" : "Informar meu nome";
+  $("#customerBtn").textContent = registered ? "Editar cadastro" : "Fazer cadastro";
+}
+let afterName = false;
+function askName(){
+  $("#nameForm").nome.value = customer().nome || "";
+  $("#nameDlg").showModal();
+}
+function openCustomer(){
+  const f = $("#customerForm"), c = customer();
+  ["nome","telefone","email","endereco","obs"].forEach(k => f.elements[k].value = c[k] || "");
+  $("#customerDlg").showModal();
+}
+
+/* ---------- Vendedor ---------- */
+const isAdmin = () => load(KEYS.admin, "sessionStorage") === true;
+function showAdmin(on){
+  $("#adminView").hidden = !on;
+  $("#storeView").hidden = on;
+  document.querySelector(".float").hidden = on;
+  scrollTo({top:0, behavior:"instant"});
+}
+function enterAdmin(){ if (isAdmin()) { showAdmin(true); renderAdmin(); } else { $("#loginForm").reset(); $("#loginError").textContent = ""; $("#loginDlg").showModal(); } }
+
+function renderAdmin(){
+  $("#draftNotice").innerHTML = hasDraft
+    ? "<strong>Há alterações não publicadas.</strong> Elas aparecem só neste aparelho. Para os clientes verem: clique em <strong>Exportar produtos.json</strong> e substitua o arquivo de mesmo nome no seu projeto da Vercel/GitHub."
+    : "A lista abaixo é a mesma que os clientes veem. Alterações ficam neste aparelho até você exportar e publicar o produtos.json.";
+  $("#discardBtn").hidden = !hasDraft;
+  $("#stActive").textContent = products.filter(p => p.active).length;
+  $("#stLow").textContent = products.filter(p => p.active && p.stock > 0 && p.stock <= 3).length;
+  $("#stOut").textContent = products.filter(p => p.active && p.stock === 0).length;
+  $("#adminList").innerHTML = products.length ? products.map(p => `
+    <div class="arow"><div class="photo">${art(p)}</div>
+      <div><h3>${esc(p.name)}${p.active ? "" : " (oculto)"}</h3><div class="muted small">${esc(p.category)} · ${money(p.price)} · estoque ${p.stock}</div></div>
+      <div class="btns"><button class="btn sm" data-edit="${esc(p.id)}">Editar</button><button class="btn sm danger" data-del="${esc(p.id)}">Excluir</button></div>
+    </div>`).join("") : '<p class="empty">Nenhum produto. Publicando uma lista vazia, a loja mostra os produtos de exemplo.</p>';
+}
+
+function preview(src){
+  const img = $("#preview");
+  img.hidden = !safeImage(src);
+  if (img.hidden) img.removeAttribute("src"); else img.src = safeImage(src);
+}
+function openEditor(id){
+  const p = products.find(x => x.id === id) || {active:true, sizes:["M","G","GG"], colors:[], stock:1};
+  const f = $("#editForm"); f.reset();
+  const br = n => n ? Number(n).toFixed(2).replace(".", ",") : "";
+  f.elements.id.value = p.id || "";
+  f.elements.name.value = p.name || "";
+  f.elements.category.value = p.category || "";
+  f.elements.description.value = p.description || "";
+  f.elements.price.value = p.price === 0 ? "0,00" : br(p.price);
+  f.elements.compareAt.value = br(p.compareAt);
+  f.elements.stock.value = p.stock;
+  f.elements.sizes.value = p.sizes.join(", ");
+  f.elements.colors.value = p.colors.join(", ");
+  f.elements.image.value = p.image || "";
+  f.elements.active.checked = p.active;
+  f.elements.featured.checked = !!p.featured;
+  $("#cats").innerHTML = [...new Set(["Camisetas","Polos","Peruanas","Conjuntos", ...products.map(x => x.category)])].map(c => `<option value="${esc(c)}">`).join("");
+  $("#editTitle").textContent = p.id ? "Editar produto" : "Novo produto";
+  $("#editError").textContent = "";
+  preview(p.image);
+  $("#editDlg").showModal();
+}
+/* "1.299,90", "129,90" e "129.90" */
+function parsePrice(v){
+  let s = String(v).replace(/[R$\s]/g, "");
+  if (s.includes(",")) s = s.replace(/\./g, "").replace(",", ".");
+  return /^\d+(\.\d{1,2})?$/.test(s) ? Number(s) : NaN;
+}
+/* Reduz a foto antes de guardar, para caber no navegador */
+function shrink(file){
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, 900 / Math.max(img.width, img.height));
+      const c = document.createElement("canvas");
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      const g = c.getContext("2d");
+      g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height);
+      g.drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      resolve(c.toDataURL("image/jpeg", .78));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(); };
+    img.src = url;
+  });
+}
+function exportJson(){
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(products, null, 2)], {type:"application/json"}));
+  a.download = "produtos.json";
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+/* ---------- Eventos ---------- */
+let toastTimer;
+function toast(text){
+  const t = $("#toast");
+  t.textContent = text;
+  if (t.showPopover) { if (t.matches(":popover-open")) t.hidePopover(); t.showPopover(); }
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.hidePopover?.(), 2600);
+}
+function renderAll(){ renderStore(); renderCart(); renderHello(); if (isAdmin()) renderAdmin(); }
+
+const actions = {
+  cart: () => { renderCart(); $("#cartDlg").showModal(); },
+  name: askName,
+  customer: openCustomer,
+  admin: enterAdmin,
+  forget: () => { if (!confirm("Apagar seu nome e cadastro deste aparelho?")) return; drop(KEYS.customer); memoryCustomer = {}; $("#customerDlg").close(); renderHello(); renderCart(); },
+  new: () => openEditor(),
+  export: () => { exportJson(); toast("Arquivo produtos.json gerado."); },
+  import: () => $("#importFile").click(),
+  discard: () => { if (!confirm("Descartar as alterações não publicadas e voltar à lista publicada?")) return; drop(KEYS.draft); readDraft(); syncCart(); renderAll(); },
+  exit: () => showAdmin(false),
+  logout: () => { drop(KEYS.admin, "sessionStorage"); showAdmin(false); }
+};
+document.addEventListener("click", e => {
+  const t = e.target.closest("button,a");
+  if (!t) { if (e.target.matches("dialog.drawer")) e.target.close(); return; }
+  if (t.hasAttribute("data-close")) return t.closest("dialog").close();
+  const d = t.dataset;
+  if (d.action) actions[d.action]();
+  else if (d.cat) { category = d.cat; renderStore(); }
+  else if (d.open) openProduct(d.open);
+  else if (d.remove) { cart.splice(Number(d.remove), 1); save(KEYS.cart, cart); renderCart(); }
+  else if (d.qty) { cart[Number(d.qty)].qty += Number(d.d); save(KEYS.cart, cart); renderCart(); }
+  else if (d.edit) openEditor(d.edit);
+  else if (d.del) { const p = products.find(x => x.id === d.del); if (confirm(`Excluir "${p.name}"?`) && commit(products.filter(x => x.id !== d.del))) toast("Produto excluído."); }
+  else if (t.id === "checkout") {
+    if (!cart.length) { e.preventDefault(); toast("Sua sacola está vazia."); }
+    else if (!customer().nome) { e.preventDefault(); afterName = true; askName(); }
+  }
+  else if (t.matches('nav a, .hero a[href^="#"], .brand') && !$("#adminView").hidden) showAdmin(false);
+});
+$("#search").addEventListener("input", renderStore);
+$("#sort").addEventListener("change", renderStore);
+$("#productDlg").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  $("#productDlg").close();
+  addToCart(e.target.dataset.add, f.get("size") || "", f.get("color") || "");
+});
+$("#nameForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const nome = e.target.nome.value.trim();
+  if (!nome) return e.target.nome.focus();
+  setCustomer({...customer(), nome});
+  $("#nameDlg").close();
+  toast(afterName ? "Pronto! Toque em finalizar novamente." : `Que bom te ver, ${nome}!`);
+  afterName = false;
+});
+$("#nameDlg").addEventListener("close", () => { if (!customer().nome) save("vg_pulou_nome", true, "sessionStorage"); });
+$("#customerForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const data = Object.fromEntries([...new FormData(e.target)].map(([k, v]) => [k, v.trim()]));
+  if (!data.nome) return e.target.elements.nome.focus();
+  setCustomer(data);
+  $("#customerDlg").close();
+  toast("Cadastro salvo ✓");
+});
+$("#loginForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = e.target;
+  if (f.user.value.trim() !== ADMIN_USER || f.pass.value !== ADMIN_PASS) { $("#loginError").textContent = "Usuário ou senha incorretos."; return; }
+  save(KEYS.admin, true, "sessionStorage");
+  $("#loginDlg").close();
+  enterAdmin();
+});
+$("#editForm").elements.image.addEventListener("input", e => preview(e.target.value));
+$("#photoFile").addEventListener("change", async e => {
+  const file = e.target.files[0]; if (!file) return;
+  try { const data = await shrink(file); $("#editForm").elements.image.value = data; preview(data); $("#editError").textContent = ""; }
+  catch { $("#editError").textContent = "Não consegui ler essa foto. Use JPG, PNG ou WEBP."; }
+});
+$("#editForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const el = e.target.elements, fail = m => { $("#editError").textContent = m; };
+  const name = el.name.value.trim(), cat = el.category.value.trim(), price = parsePrice(el.price.value);
+  const old = el.compareAt.value.trim() ? parsePrice(el.compareAt.value) : 0, image = el.image.value.trim();
+  if (!name || !cat) return fail("Preencha nome e categoria.");
+  if (Number.isNaN(price) || Number.isNaN(old)) return fail("Preço inválido. Exemplo: 129,90");
+  if (image && !safeImage(image)) return fail("Endereço de imagem inválido. Use um link que comece com https://");
+  const p = {id:el.id.value || newId(), name, category:cat, price, compareAt:old, image, description:el.description.value.trim(),
+    stock:el.stock.value, sizes:toList(el.sizes.value), colors:toList(el.colors.value), active:el.active.checked, featured:el.featured.checked};
+  const exists = products.some(x => x.id === p.id);
+  if (commit(exists ? products.map(x => x.id === p.id ? p : x) : [p, ...products])) { $("#editDlg").close(); toast("Produto salvo ✓"); }
+});
+$("#importFile").addEventListener("change", async e => {
+  const file = e.target.files[0]; if (!file) return;
+  try {
+    const list = normalize(JSON.parse(await file.text()));
+    if (!list.length) throw new Error();
+    if (confirm(`Substituir a lista atual por ${list.length} produto(s) do arquivo?`) && commit(list)) toast("Produtos importados ✓");
+  } catch { toast("Arquivo JSON inválido ou sem produtos."); }
+  e.target.value = "";
+});
+/* Mantém abas abertas sincronizadas */
+addEventListener("storage", e => {
+  if (e.key === KEYS.draft) readDraft();
+  if (e.key === KEYS.cart) cart = load(KEYS.cart) || [];
+  if (e.key === KEYS.customer) memoryCustomer = null;
+  syncCart(); renderAll();
+});
+
+addEventListener("hashchange", () => { if (location.hash === "#admin") enterAdmin(); });
+
+(async function start(){
+  document.querySelectorAll("[data-wa]").forEach(a => a.href = `https://wa.me/${WHATSAPP}`);
+  document.querySelectorAll(".icon-btn[data-wa], .float").forEach(a => a.innerHTML = WA_ICON);
+  $("#year").textContent = new Date().getFullYear();
+  renderHello();
+  await loadProducts();
+  cart = load(KEYS.cart) || [];
+  syncCart();
+  renderAll();
+  if (location.hash === "#admin") enterAdmin();
+  else if (!customer().nome && !load("vg_pulou_nome", "sessionStorage")) askName();
+})();
+</script>
+</body>
+</html>
