@@ -163,10 +163,15 @@ dialog.drawer[open]{display:flex;flex-direction:column}
 }
 @media(max-width:380px){.brand span:not(.mark){font-size:14px}.mark{display:none}.two{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* Especial de Ano Novo */
+.ano-novo .hero{background:radial-gradient(circle,#f0d9a0 1px,transparent 1.6px) 0 0/90px 90px,radial-gradient(circle,#ffffff99 .8px,transparent 1.4px) 40px 30px/130px 110px,radial-gradient(ellipse at 75% 35%,#4a3a16,#16130c 40%,var(--bg) 72%)}
+.ano-novo .announce{background:linear-gradient(90deg,#d8b56d,#fff3cf,#d8b56d)}
+.ano-novo .ring{font-size:72px;box-shadow:inset 0 0 0 14px var(--bg),inset 0 0 0 15px #d8b56d33,0 0 70px #d8b56d40}
 </style>
 </head>
 <body>
-<div class="announce">MODA MASCULINA • ESTILO EM CADA DETALHE</div>
+<div class="announce" id="announce">MODA MASCULINA • ESTILO EM CADA DETALHE</div>
 <header>
   <div class="wrap bar">
     <a class="brand" href="#topo"><span class="mark">VG</span><span>VG <b>WEAR</b><small>MODA MASCULINA</small></span></a>
@@ -183,12 +188,12 @@ dialog.drawer[open]{display:flex;flex-direction:column}
 <main id="storeView">
   <div class="hero" id="topo"><div class="wrap">
     <div>
-      <p class="eyebrow">Nova coleção • VG WEAR</p>
-      <h1>Seu estilo.<br><em>Suas regras.</em></h1>
-      <p class="sub">Peças selecionadas para quem não abre mão de presença. Monte sua sacola e finalize direto no WhatsApp.</p>
+      <p class="eyebrow" id="heroTag">Nova coleção • VG WEAR</p>
+      <h1 id="heroTitle">Seu estilo.<br><em>Suas regras.</em></h1>
+      <p class="sub" id="heroSub">Peças selecionadas para quem não abre mão de presença. Monte sua sacola e finalize direto no WhatsApp.</p>
       <div class="hero-btns"><a class="btn gold" href="#produtos">Ver coleção</a><a class="btn" data-wa href="#" target="_blank" rel="noopener">Falar com a loja</a></div>
     </div>
-    <div class="ring" aria-hidden="true">VG</div>
+    <div class="ring" id="ring" aria-hidden="true">VG</div>
   </div></div>
   <div class="strip"><span>✦ QUALIDADE SELECIONADA</span><span>✦ ATENDIMENTO DIRETO</span><span>✦ FRETE A COMBINAR</span></div>
 
@@ -224,7 +229,8 @@ dialog.drawer[open]{display:flex;flex-direction:column}
   <div class="stats"><div>Produtos visíveis<strong id="stActive">0</strong></div><div>Estoque baixo (até 3)<strong id="stLow">0</strong></div><div>Esgotados<strong id="stOut">0</strong></div></div>
   <div class="toolbar">
     <button class="btn gold" data-action="new">+ Novo produto</button>
-    <button class="btn" data-action="export">Exportar produtos.json</button>
+    <button class="btn gold" data-action="publish" id="publishBtn" hidden>Publicar agora</button>
+    <button class="btn" data-action="export">Baixar cópia de segurança</button>
     <button class="btn" data-action="import">Importar JSON</button>
     <button class="btn danger" data-action="discard" id="discardBtn">Descartar alterações</button>
     <button class="btn" data-action="exit">Ver loja</button>
@@ -322,8 +328,9 @@ dialog.drawer[open]{display:flex;flex-direction:column}
 <script>
 "use strict";
 const WHATSAPP = "5511926365023";
-const ADMIN_USER = "VGWEARADM";
-const ADMIN_PASS = "12345678";
+/* ESPECIAL DE ANO NOVO: troque true por false para voltar ao visual normal */
+const ANO_NOVO = true;
+const API = "/api/loja";
 /* Usados apenas se o produtos.json não existir, estiver vazio ou com erro */
 const EXAMPLES = [{"id":"polo-classic","name":"Polo Classic","category":"Polos","description":"Polo versátil para elevar o visual do dia a dia.","price":129.9,"compareAt":149.9,"sizes":["M","G","GG"],"colors":["Preto","Branco"],"stock":8,"image":"","active":true,"featured":true},{"id":"peruana-premium","name":"Peruana Premium","category":"Peruanas","description":"Textura marcante e caimento confortável.","price":129.9,"compareAt":0,"sizes":["M","G","GG"],"colors":["Preto","Areia"],"stock":10,"image":"","active":true,"featured":true},{"id":"conjunto-urban","name":"Conjunto Urban","category":"Conjuntos","description":"Conjunto moderno para um look completo.","price":149.9,"compareAt":169.9,"sizes":["M","G","GG"],"colors":["Preto","Cinza"],"stock":5,"image":"","active":true,"featured":true},{"id":"camiseta-essential","name":"Camiseta Essential","category":"Camisetas","description":"Básica, confortável e fácil de combinar.","price":79.9,"compareAt":0,"sizes":["M","G","GG"],"colors":["Branco","Preto"],"stock":12,"image":"","active":true,"featured":false}];
 const KEYS = {customer:"vg_cliente", cart:"vg_sacola", draft:"vg_produtos", admin:"vg_admin"};
@@ -364,7 +371,7 @@ let published = [], products = [], hasDraft = false;
 
 const safeImage = v => {
   const s = String(v ?? "").trim();
-  return /^(https?:\/\/|data:image\/(png|jpe?g|webp|gif);base64,|\/|\.\/|[\w-]+[\w\/.-]*\.(png|jpe?g|webp|gif)$)/i.test(s) ? s : "";
+  return /^\/api\/loja\?foto=[\w-]+\.jpg$/.test(s) || /^(https?:\/\/|data:image\/(png|jpe?g|webp|gif);base64,|\/|\.\/|[\w-]+[\w\/.-]*\.(png|jpe?g|webp|gif)$)/i.test(s) ? s : "";
 };
 const toList = v => (Array.isArray(v) ? v : String(v ?? "").split(",")).map(x => String(x).trim()).filter(Boolean).slice(0, 15);
 function normalize(list){
@@ -380,28 +387,72 @@ function normalize(list){
 }
 function newId(){ return "p-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
 
-async function loadProducts(){
-  let list = [];
+let version = null, online = false;
+
+async function loadProducts(fresh){
+  let list = null;
+  online = false;
   if (location.protocol !== "file:") {
     try {
-      const r = await fetch("produtos.json", {cache:"no-store"});
-      if (r.ok) list = normalize(await r.json());
+      const r = await fetch(API + (fresh ? "?t=" + Date.now() : ""));
+      if (r.ok) {
+        const d = await r.json();
+        online = true; version = d.versao;
+        if (Array.isArray(d.produtos)) list = normalize(d.produtos);
+      }
     } catch {}
+    /* Antes da primeira publicação pelo painel, vale o produtos.json */
+    if (!list) {
+      try {
+        const r = await fetch("produtos.json", {cache:"no-store"});
+        if (r.ok) list = normalize(await r.json());
+      } catch {}
+    }
   }
-  published = list.length ? list : normalize(EXAMPLES);
+  published = list && (list.length || version) ? list : normalize(EXAMPLES);
   readDraft();
 }
+/* Rascunho: só existe se sobrou algo salvo neste aparelho e ainda não publicado */
 function readDraft(){
-  const d = load(KEYS.draft);
+  const d = isAdmin() ? load(KEYS.draft) : null;
   hasDraft = Array.isArray(d) && JSON.stringify(normalize(d)) !== JSON.stringify(published);
-  if (!hasDraft) drop(KEYS.draft);
   products = hasDraft ? normalize(d) : published.slice();
 }
-function commit(next){
-  const list = normalize(next);
-  if (!save(KEYS.draft, list)) { toast("Sem espaço no navegador. Use fotos menores ou URLs."); return false; }
-  readDraft(); syncCart(); renderAll();
-  return true;
+
+async function api(action, body, type){
+  const login = load(KEYS.admin, "sessionStorage") || {};
+  let r;
+  try {
+    r = await fetch(API + "?acao=" + action, {method:"POST", body,
+      headers:{"x-usuario":login.user || "", "x-senha":encodeURIComponent(login.pass || ""), ...(type ? {"Content-Type":type} : {})}});
+  } catch { throw new Error("Sem conexão com a internet."); }
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.erro || "A publicação online não está instalada (erro " + r.status + ").");
+  return d;
+}
+
+/* Publica para todos os clientes: envia as fotos novas e depois a lista */
+let saving = false;
+async function commit(next){
+  if (saving) return false;
+  saving = true;
+  toast("Publicando…");
+  try {
+    const list = normalize(next);
+    for (const p of list) {
+      if (!p.image.startsWith("data:")) continue;
+      const blob = await (await fetch(p.image)).blob();
+      const jpg = blob.type === "image/jpeg" ? blob : await (await fetch(await shrink(blob))).blob();
+      p.image = (await api("foto", jpg, "image/jpeg")).url;
+    }
+    const d = await api("salvar", JSON.stringify({produtos:list, versao:version}), "application/json");
+    version = d.versao; online = true;
+    published = list; drop(KEYS.draft); readDraft(); syncCart(); renderAll();
+    return true;
+  } catch (e) {
+    alert("Não publicado: " + e.message);
+    return false;
+  } finally { saving = false; }
 }
 
 /* ---------- Loja ---------- */
@@ -528,19 +579,22 @@ function openCustomer(){
 }
 
 /* ---------- Vendedor ---------- */
-const isAdmin = () => load(KEYS.admin, "sessionStorage") === true;
+const isAdmin = () => !!load(KEYS.admin, "sessionStorage")?.pass;
 function showAdmin(on){
   $("#adminView").hidden = !on;
   $("#storeView").hidden = on;
   document.querySelector(".float").hidden = on;
   scrollTo({top:0, behavior:"instant"});
 }
-function enterAdmin(){ if (isAdmin()) { showAdmin(true); renderAdmin(); } else { $("#loginForm").reset(); $("#loginError").textContent = ""; $("#loginDlg").showModal(); } }
+async function enterAdmin(){ if (isAdmin()) { showAdmin(true); await loadProducts(true); syncCart(); renderAll(); } else { $("#loginForm").reset(); $("#loginError").textContent = ""; $("#loginDlg").showModal(); } }
 
 function renderAdmin(){
-  $("#draftNotice").innerHTML = hasDraft
-    ? "<strong>Há alterações não publicadas.</strong> Elas aparecem só neste aparelho. Para os clientes verem: clique em <strong>Exportar produtos.json</strong> e substitua o arquivo de mesmo nome no seu projeto da Vercel/GitHub."
-    : "A lista abaixo é a mesma que os clientes veem. Alterações ficam neste aparelho até você exportar e publicar o produtos.json.";
+  $("#draftNotice").innerHTML = !online
+    ? "<strong>Publicação online indisponível.</strong> Confira na Vercel se a pasta <strong>api</strong> foi enviada e se o Blob está conectado ao projeto."
+    : hasDraft
+    ? "<strong>Há produtos salvos só neste aparelho.</strong> Toque em <strong>Publicar agora</strong> para os clientes verem, ou descarte."
+    : "Tudo o que você salvar aqui aparece para os clientes em menos de um minuto.";
+  $("#publishBtn").hidden = !hasDraft;
   $("#discardBtn").hidden = !hasDraft;
   $("#stActive").textContent = products.filter(p => p.active).length;
   $("#stLow").textContent = products.filter(p => p.active && p.stock > 0 && p.stock <= 3).length;
@@ -549,7 +603,7 @@ function renderAdmin(){
     <div class="arow"><div class="photo">${art(p)}</div>
       <div><h3>${esc(p.name)}${p.active ? "" : " (oculto)"}</h3><div class="muted small">${esc(p.category)} · ${money(p.price)} · estoque ${p.stock}</div></div>
       <div class="btns"><button class="btn sm" data-edit="${esc(p.id)}">Editar</button><button class="btn sm danger" data-del="${esc(p.id)}">Excluir</button></div>
-    </div>`).join("") : '<p class="empty">Nenhum produto. Publicando uma lista vazia, a loja mostra os produtos de exemplo.</p>';
+    </div>`).join("") : '<p class="empty">Nenhum produto cadastrado.</p>';
 }
 
 function preview(src){
@@ -629,11 +683,12 @@ const actions = {
   admin: enterAdmin,
   forget: () => { if (!confirm("Apagar seu nome e cadastro deste aparelho?")) return; drop(KEYS.customer); memoryCustomer = {}; $("#customerDlg").close(); renderHello(); renderCart(); },
   new: () => openEditor(),
-  export: () => { exportJson(); toast("Arquivo produtos.json gerado."); },
+  publish: async () => { if (await commit(products)) toast("Publicado ✓"); },
+  export: () => { exportJson(); toast("Cópia baixada."); },
   import: () => $("#importFile").click(),
-  discard: () => { if (!confirm("Descartar as alterações não publicadas e voltar à lista publicada?")) return; drop(KEYS.draft); readDraft(); syncCart(); renderAll(); },
+  discard: () => { if (!confirm("Descartar o que está salvo só neste aparelho?")) return; drop(KEYS.draft); readDraft(); syncCart(); renderAll(); },
   exit: () => showAdmin(false),
-  logout: () => { drop(KEYS.admin, "sessionStorage"); showAdmin(false); }
+  logout: () => { drop(KEYS.admin, "sessionStorage"); readDraft(); syncCart(); renderAll(); showAdmin(false); }
 };
 document.addEventListener("click", e => {
   const t = e.target.closest("button,a");
@@ -646,7 +701,7 @@ document.addEventListener("click", e => {
   else if (d.remove) { cart.splice(Number(d.remove), 1); save(KEYS.cart, cart); renderCart(); }
   else if (d.qty) { cart[Number(d.qty)].qty += Number(d.d); save(KEYS.cart, cart); renderCart(); }
   else if (d.edit) openEditor(d.edit);
-  else if (d.del) { const p = products.find(x => x.id === d.del); if (confirm(`Excluir "${p.name}"?`) && commit(products.filter(x => x.id !== d.del))) toast("Produto excluído."); }
+  else if (d.del) { const p = products.find(x => x.id === d.del); if (confirm(`Excluir "${p.name}"?`)) commit(products.filter(x => x.id !== d.del)).then(ok => ok && toast("Produto excluído ✓")); }
   else if (t.id === "checkout") {
     if (!cart.length) { e.preventDefault(); toast("Sua sacola está vazia."); }
     else if (!customer().nome) { e.preventDefault(); afterName = true; askName(); }
@@ -679,13 +734,20 @@ $("#customerForm").addEventListener("submit", e => {
   $("#customerDlg").close();
   toast("Cadastro salvo ✓");
 });
-$("#loginForm").addEventListener("submit", e => {
+$("#loginForm").addEventListener("submit", async e => {
   e.preventDefault();
-  const f = e.target;
-  if (f.user.value.trim() !== ADMIN_USER || f.pass.value !== ADMIN_PASS) { $("#loginError").textContent = "Usuário ou senha incorretos."; return; }
-  save(KEYS.admin, true, "sessionStorage");
-  $("#loginDlg").close();
-  enterAdmin();
+  const f = e.target, button = f.querySelector(".gold");
+  $("#loginError").textContent = "";
+  button.disabled = true;
+  save(KEYS.admin, {user:f.user.value.trim(), pass:f.pass.value}, "sessionStorage");
+  try {
+    await api("entrar");
+    $("#loginDlg").close();
+    await enterAdmin();
+  } catch (error) {
+    drop(KEYS.admin, "sessionStorage");
+    $("#loginError").textContent = error.message;
+  } finally { button.disabled = false; }
 });
 $("#editForm").elements.image.addEventListener("input", e => preview(e.target.value));
 $("#photoFile").addEventListener("change", async e => {
@@ -693,7 +755,7 @@ $("#photoFile").addEventListener("change", async e => {
   try { const data = await shrink(file); $("#editForm").elements.image.value = data; preview(data); $("#editError").textContent = ""; }
   catch { $("#editError").textContent = "Não consegui ler essa foto. Use JPG, PNG ou WEBP."; }
 });
-$("#editForm").addEventListener("submit", e => {
+$("#editForm").addEventListener("submit", async e => {
   e.preventDefault();
   const el = e.target.elements, fail = m => { $("#editError").textContent = m; };
   const name = el.name.value.trim(), cat = el.category.value.trim(), price = parsePrice(el.price.value);
@@ -704,14 +766,17 @@ $("#editForm").addEventListener("submit", e => {
   const p = {id:el.id.value || newId(), name, category:cat, price, compareAt:old, image, description:el.description.value.trim(),
     stock:el.stock.value, sizes:toList(el.sizes.value), colors:toList(el.colors.value), active:el.active.checked, featured:el.featured.checked};
   const exists = products.some(x => x.id === p.id);
-  if (commit(exists ? products.map(x => x.id === p.id ? p : x) : [p, ...products])) { $("#editDlg").close(); toast("Produto salvo ✓"); }
+  const button = e.target.querySelector(".gold");
+  button.disabled = true;
+  if (await commit(exists ? products.map(x => x.id === p.id ? p : x) : [p, ...products])) { $("#editDlg").close(); toast("Publicado ✓"); }
+  button.disabled = false;
 });
 $("#importFile").addEventListener("change", async e => {
   const file = e.target.files[0]; if (!file) return;
   try {
     const list = normalize(JSON.parse(await file.text()));
     if (!list.length) throw new Error();
-    if (confirm(`Substituir a lista atual por ${list.length} produto(s) do arquivo?`) && commit(list)) toast("Produtos importados ✓");
+    if (confirm(`Substituir a lista atual por ${list.length} produto(s) do arquivo?`) && await commit(list)) toast("Produtos importados ✓");
   } catch { toast("Arquivo JSON inválido ou sem produtos."); }
   e.target.value = "";
 });
@@ -725,7 +790,18 @@ addEventListener("storage", e => {
 
 addEventListener("hashchange", () => { if (location.hash === "#admin") enterAdmin(); });
 
+function applySpecial(){
+  if (!ANO_NOVO) return;
+  document.body.classList.add("ano-novo");
+  $("#announce").textContent = "✦ ESPECIAL DE ANO NOVO VG WEAR ✦";
+  $("#heroTag").textContent = "Especial de Ano Novo • VG WEAR";
+  $("#heroTitle").innerHTML = "Ano novo.<br><em>Estilo novo.</em>";
+  $("#heroSub").textContent = "Escolha o look da virada e comece o ano com presença. Monte sua sacola e finalize no WhatsApp.";
+  $("#ring").textContent = "2027";
+}
+
 (async function start(){
+  applySpecial();
   document.querySelectorAll("[data-wa]").forEach(a => a.href = `https://wa.me/${WHATSAPP}`);
   document.querySelectorAll(".icon-btn[data-wa], .float").forEach(a => a.innerHTML = WA_ICON);
   $("#year").textContent = new Date().getFullYear();
