@@ -13,11 +13,11 @@ const json = (dados, status = 200, cache = "no-store") =>
 const hash = (v) => createHash("sha256").update(String(v)).digest();
 
 async function autorizar(request) {
-  const senha = process.env.ADMIN_SENHA || "";
+  const senha = (process.env.ADMIN_SENHA || "").trim(); // ignora espaço ou Enter sobrando
   if (senha.length < 10) {
     return json({ erro: "Configure ADMIN_SENHA na Vercel (mínimo de 10 caracteres) e faça um Redeploy." }, 503);
   }
-  const ok = request.headers.get("x-usuario") === USUARIO &&
+  const ok = (request.headers.get("x-usuario") || "").toUpperCase() === USUARIO &&
     timingSafeEqual(hash(request.headers.get("x-senha") || ""), hash(encodeURIComponent(senha)));
   if (ok) return null;
   await new Promise((r) => setTimeout(r, 1500)); // atrasa tentativas de adivinhar a senha
