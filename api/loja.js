@@ -42,7 +42,7 @@ export async function GET(request) {
     const cache = params.has("t") ? "no-store" : "public, max-age=0, s-maxage=20";
     if (!r || !r.stream) return json({ produtos: null, versao: null }, 200, cache);
     const produtos = await new Response(r.stream).json();
-    return json({ produtos, versao: r.blob.etag }, 200, cache);
+  return json({ produtos, versao: r.blob.etag.replace(/^W\//, "") }, 200, cache);
   } catch (erro) {
     console.error(erro);
     return json({ erro: "Armazenamento indisponível. Confira se o Blob está conectado ao projeto." }, 500);
